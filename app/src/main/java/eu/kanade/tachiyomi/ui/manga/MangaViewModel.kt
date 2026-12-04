@@ -295,13 +295,13 @@ class MangaViewModel(
     }
         // Composition would otherwise build these on first read, on the main thread, for every new state
         .onEach {
-            it.processedChapters
-            it.chapterListItems
-            it.isAnySelected
-            it.selectedChapters
-            it.hasUnreadChapters
-            it.hasReadChapters
-            it.missingChapterCount
+            val _ = it.processedChapters
+            val _ = it.chapterListItems
+            val _ = it.isAnySelected
+            val _ = it.selectedChapters
+            val _ = it.hasUnreadChapters
+            val _ = it.hasReadChapters
+            val _ = it.missingChapterCount
         }
         .flowOn(Dispatchers.IO)
         .stateIn(viewModelScope + subscriberGate, subscriberGate.whileSubscribed(5.seconds), State.Loading)
@@ -782,7 +782,7 @@ class MangaViewModel(
         viewModelScope.launch {
             // The read state is written even if the screen closes, the tracking prompt isn't
             appScope.launch {
-                setReadStatus.await(
+                val _ = setReadStatus.await(
                     read = read,
                     chapters = chapters.toTypedArray(),
                 )
@@ -1065,7 +1065,6 @@ class MangaViewModel(
         data class SetFetchInterval(val manga: Manga) : Dialog
         data object RemoveFromLibrary : Dialog
         data object SettingsSheet : Dialog
-        data object TrackSheet : Dialog
         data object FullCover : Dialog
     }
 
@@ -1079,10 +1078,6 @@ class MangaViewModel(
 
     fun showSettingsDialog() {
         dialog.value = Dialog.SettingsSheet
-    }
-
-    fun showTrackDialog() {
-        dialog.value = Dialog.TrackSheet
     }
 
     fun showCoverDialog() {
